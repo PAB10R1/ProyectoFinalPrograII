@@ -1,0 +1,680 @@
+
+package AdminOptions;
+
+import Models.LocalidadModel;
+import Services.LocalidadService;
+import com.mycompany.boletos.*;
+import conexion.CreateConection;
+import java.awt.Image;
+import java.io.InputStream;
+import java.sql.Connection;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.List;
+import javax.swing.Icon;
+import javax.swing.ImageIcon;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.DefaultTableModel;
+
+import java.text.NumberFormat;
+import java.util.Locale;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.view.JasperViewer;
+
+public class LocalidadA extends javax.swing.JFrame {
+    private DefaultTableModel modeloTabla;
+    private DefaultTableModel modeloTablaDetalle;
+    private LocalidadService service = new LocalidadService();
+    private List<LocalidadService> listaPartidos;
+
+    public LocalidadA() {
+        initComponents();
+        poneImagenes();
+        tabla();
+        limpiar();
+    }
+    
+    private ImageIcon imagen;
+    private Icon icono; 
+
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jPanel2 = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
+        txtName = new javax.swing.JPanel();
+        lblUser = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        txtNombre = new javax.swing.JTextField();
+        jSeparator1 = new javax.swing.JSeparator();
+        jLabel18 = new javax.swing.JLabel();
+        jLabel19 = new javax.swing.JLabel();
+        txtPrecio = new javax.swing.JTextField();
+        jSeparator7 = new javax.swing.JSeparator();
+        btnCrear = new javax.swing.JButton();
+        btnActualizar = new javax.swing.JButton();
+        btnImprimir = new javax.swing.JButton();
+        LbmF = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tablaLocalidades = new javax.swing.JTable();
+        LbmF2 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        lblSalir = new javax.swing.JLabel();
+        lblVenta = new javax.swing.JLabel();
+        lblBoleto = new javax.swing.JLabel();
+        lblUsuario = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        lblLocalidad = new javax.swing.JLabel();
+        lblPartido = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jPanel3.setBackground(new java.awt.Color(208, 235, 248));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        txtName.setBackground(new java.awt.Color(235, 242, 250));
+        txtName.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                txtNameMouseEntered(evt);
+            }
+        });
+        txtName.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblUser.setFont(new java.awt.Font("Roboto", 0, 48)); // NOI18N
+        txtName.add(lblUser, new org.netbeans.lib.awtextra.AbsoluteConstraints(18, 16, 94, 81));
+
+        jLabel9.setFont(new java.awt.Font("Imprint MT Shadow", 1, 48)); // NOI18N
+        jLabel9.setForeground(new java.awt.Color(66, 122, 161));
+        jLabel9.setText("Localidad");
+        txtName.add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 30, -1, -1));
+
+        jLabel10.setFont(new java.awt.Font("MS UI Gothic", 1, 24)); // NOI18N
+        jLabel10.setForeground(new java.awt.Color(66, 122, 161));
+        jLabel10.setText("Equipos:");
+        txtName.add(jLabel10, new org.netbeans.lib.awtextra.AbsoluteConstraints(190, 90, 90, -1));
+
+        txtNombre.setBackground(new java.awt.Color(235, 242, 250));
+        txtNombre.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtNombre.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        txtNombre.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                txtNombreMousePressed(evt);
+            }
+        });
+        txtNombre.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtNombreActionPerformed(evt);
+            }
+        });
+        txtName.add(txtNombre, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 140, 312, 34));
+
+        jSeparator1.setBackground(new java.awt.Color(0, 0, 0));
+        jSeparator1.setForeground(new java.awt.Color(0, 0, 0));
+        txtName.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 180, 312, 10));
+
+        jLabel18.setFont(new java.awt.Font("MS UI Gothic", 1, 24)); // NOI18N
+        jLabel18.setForeground(new java.awt.Color(66, 122, 161));
+        jLabel18.setText("Nombre:");
+        txtName.add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 140, 115, -1));
+
+        jLabel19.setFont(new java.awt.Font("MS UI Gothic", 1, 24)); // NOI18N
+        jLabel19.setForeground(new java.awt.Color(66, 122, 161));
+        jLabel19.setText("Precio:");
+        txtName.add(jLabel19, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 210, 81, -1));
+
+        txtPrecio.setBackground(new java.awt.Color(235, 242, 250));
+        txtPrecio.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        txtPrecio.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        txtPrecio.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                txtPrecioMousePressed(evt);
+            }
+        });
+        txtPrecio.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtPrecioActionPerformed(evt);
+            }
+        });
+        txtName.add(txtPrecio, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 210, 312, 34));
+
+        jSeparator7.setBackground(new java.awt.Color(0, 0, 0));
+        jSeparator7.setForeground(new java.awt.Color(0, 0, 0));
+        txtName.add(jSeparator7, new org.netbeans.lib.awtextra.AbsoluteConstraints(170, 250, 312, 10));
+
+        btnCrear.setBackground(new java.awt.Color(103, 148, 54));
+        btnCrear.setFont(new java.awt.Font("Roboto", 1, 18)); // NOI18N
+        btnCrear.setForeground(new java.awt.Color(255, 255, 255));
+        btnCrear.setText("CREAR");
+        btnCrear.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCrearActionPerformed(evt);
+            }
+        });
+        txtName.add(btnCrear, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 300, 140, 41));
+
+        btnActualizar.setBackground(new java.awt.Color(165, 190, 0));
+        btnActualizar.setFont(new java.awt.Font("Roboto", 1, 18)); // NOI18N
+        btnActualizar.setForeground(new java.awt.Color(255, 255, 255));
+        btnActualizar.setText("ACTUALIZAR");
+        btnActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarActionPerformed(evt);
+            }
+        });
+        txtName.add(btnActualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 300, 150, 40));
+
+        btnImprimir.setBackground(new java.awt.Color(65, 118, 7));
+        btnImprimir.setFont(new java.awt.Font("Roboto", 1, 18)); // NOI18N
+        btnImprimir.setForeground(new java.awt.Color(255, 255, 255));
+        btnImprimir.setText("REPORTE");
+        btnImprimir.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnImprimirActionPerformed(evt);
+            }
+        });
+        txtName.add(btnImprimir, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 300, 130, 40));
+        txtName.add(LbmF, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 500, 750));
+
+        jPanel3.add(txtName, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 500, 750));
+
+        jPanel4.setBackground(new java.awt.Color(235, 242, 250));
+        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        tablaLocalidades.setBackground(new java.awt.Color(235, 242, 250));
+        tablaLocalidades.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
+            },
+            new String [] {
+                "Id", "Nombre", "Grado", "Encargado", "Telefono", "DPI / CUI"
+            }
+        ));
+        tablaLocalidades.setRowHeight(30);
+        jScrollPane3.setViewportView(tablaLocalidades);
+
+        jPanel4.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 20, 640, 710));
+        jPanel4.add(LbmF2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 760, 750));
+
+        jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 0, 660, 750));
+
+        jPanel2.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 0, -1, -1));
+
+        jPanel1.setBackground(new java.awt.Color(66, 122, 161));
+        jPanel1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblSalir.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblSalirMouseClicked(evt);
+            }
+        });
+        jPanel1.add(lblSalir, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 600, 50, 50));
+
+        lblVenta.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblVentaMouseClicked(evt);
+            }
+        });
+        jPanel1.add(lblVenta, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 430, 50, 50));
+
+        lblBoleto.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblBoletoMouseClicked(evt);
+            }
+        });
+        jPanel1.add(lblBoleto, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 340, 50, 50));
+
+        lblUsuario.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblUsuarioMouseClicked(evt);
+            }
+        });
+        jPanel1.add(lblUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 70, 70));
+
+        jLabel3.setForeground(new java.awt.Color(235, 242, 250));
+        jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel3.setText("Salir");
+        jPanel1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 650, 50, 30));
+
+        lblLocalidad.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblLocalidadMouseClicked(evt);
+            }
+        });
+        jPanel1.add(lblLocalidad, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 240, 50, 60));
+
+        lblPartido.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblPartidoMouseClicked(evt);
+            }
+        });
+        jPanel1.add(lblPartido, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 150, 50, 50));
+
+        jLabel4.setForeground(new java.awt.Color(235, 242, 250));
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel4.setText("Usuarios");
+        jPanel1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 80, 70, 30));
+
+        jLabel5.setForeground(new java.awt.Color(235, 242, 250));
+        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel5.setText("Partidos");
+        jPanel1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 200, 70, 30));
+
+        jLabel6.setForeground(new java.awt.Color(235, 242, 250));
+        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel6.setText("Localidades");
+        jPanel1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 296, 70, 30));
+
+        jLabel7.setForeground(new java.awt.Color(235, 242, 250));
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel7.setText("Boletos");
+        jPanel1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 390, 70, 30));
+
+        jLabel8.setForeground(new java.awt.Color(235, 242, 250));
+        jLabel8.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel8.setText("Ventas");
+        jPanel1.add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 480, 70, 30));
+
+        jPanel2.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 90, 750));
+
+        getContentPane().add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1250, 750));
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void txtNombreMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtNombreMousePressed
+
+    }//GEN-LAST:event_txtNombreMousePressed
+
+    private void txtNombreActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtNombreActionPerformed
+
+    }//GEN-LAST:event_txtNombreActionPerformed
+
+    private void txtNameMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtNameMouseEntered
+
+    }//GEN-LAST:event_txtNameMouseEntered
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        int fila = tablaLocalidades.getSelectedRow();
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Debe seleccionar una localidad de la tabla.");
+            return;
+        }
+
+        try {
+            int idLocalidad = (int) tablaLocalidades.getValueAt(fila, 0); // columna 0 = ID
+
+            LocalidadModel actual = service.getLocalidadById(idLocalidad);
+
+            if (actual == null) {
+                JOptionPane.showMessageDialog(this, "Localidad no encontrado con ID: " + idLocalidad);
+                return;
+            }
+
+        String nombre = txtNombre.getText().trim();
+        if (nombre.isEmpty()) {
+            nombre = (String) tablaLocalidades.getValueAt(fila, 1); // columna visitante
+        } else if (!nombre.matches("[a-zA-Z ]+")) {
+            JOptionPane.showMessageDialog(null, "El nombre del equipo visitante solo puede contener letras");
+            return;
+        }
+        actual.setNombre(nombre);
+        
+        double precio;
+        if (txtPrecio.getText().trim().isEmpty()) {
+            precio = (Double) tablaLocalidades.getValueAt(fila, 2); // columna precio
+        } else {
+            try {
+                precio = Double.parseDouble(txtPrecio.getText().trim());
+            } catch (NumberFormatException e) {
+                JOptionPane.showMessageDialog(null, "El precio debe ser un número válido");
+                return;
+            }
+        }
+        actual.setPrecio(precio);
+        
+
+
+
+
+            LocalidadModel actualizado = service.updateLocalidad(idLocalidad, actual);
+
+            JOptionPane.showMessageDialog(this, "Partido actualizado correctamente");
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Los valores numéricos deben ser válidos.");
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(this, "Error al actualizar Partido: " + e.getMessage());
+            e.printStackTrace();
+        }
+
+        tabla();
+        limpiar();
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void btnCrearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCrearActionPerformed
+String nombre = txtNombre.getText().trim();
+String precioValidacion = txtPrecio.getText().trim();
+
+if (nombre.isEmpty() || precioValidacion.isEmpty()) {
+    JOptionPane.showMessageDialog(this, "Todos los campos deben ser rellenados");
+    return;
+} else if (!nombre.matches("[a-zA-Z ]+")) {
+    JOptionPane.showMessageDialog(this, "El campo Nombre solo puede llevar letras");
+    return;
+} else if (!precioValidacion.matches("\\d+(\\.\\d+)?")) {
+    JOptionPane.showMessageDialog(this, "El campo Precio solo puede llevar números");
+    return;
+}
+        
+        
+        LocalidadModel localidad = new LocalidadModel();
+        localidad.setNombre(txtNombre.getText().trim());
+        double precio = Double.parseDouble(txtPrecio.getText().trim());
+        localidad.setPrecio(precio); 
+
+        
+        try {  
+            LocalidadModel partidoCreado = service.createLocalidad(localidad);
+
+        JOptionPane.showMessageDialog(this, "Partido creado exitosamente: ");
+
+        } catch (Exception e) { 
+            JOptionPane.showMessageDialog(this, "Error al crear Partido: " + e.getMessage());
+             e.printStackTrace();
+        }
+        
+        tabla(); //para actualizar despues de ccrearla xd
+        limpiar();
+    }//GEN-LAST:event_btnCrearActionPerformed
+
+    private void txtPrecioMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_txtPrecioMousePressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPrecioMousePressed
+
+    private void txtPrecioActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtPrecioActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtPrecioActionPerformed
+
+    private void lblSalirMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblSalirMouseClicked
+        new LogIn().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_lblSalirMouseClicked
+
+    private void lblVentaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVentaMouseClicked
+        new VentaA().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_lblVentaMouseClicked
+
+    private void lblBoletoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblBoletoMouseClicked
+        new InventarioA().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_lblBoletoMouseClicked
+
+    private void lblUsuarioMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblUsuarioMouseClicked
+        new UsuarioA().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_lblUsuarioMouseClicked
+
+    private void lblLocalidadMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblLocalidadMouseClicked
+        new LocalidadA().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_lblLocalidadMouseClicked
+
+    private void lblPartidoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblPartidoMouseClicked
+        new PartidoA().setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_lblPartidoMouseClicked
+
+    private void btnImprimirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnImprimirActionPerformed
+        try {
+                // Conexión
+                CreateConection cn = new CreateConection();
+                Connection cnn = cn.getConnection();
+
+                // Cargar el reporte desde ruta relativa
+                InputStream reportStream = getClass().getResourceAsStream("/Reportes/Localidades.jrxml");
+
+                if (reportStream == null) {
+                    JOptionPane.showMessageDialog(this, "No se encontró el archivo del reporte.");
+                    return;
+                }
+
+                // Compilar y llenar el reporte
+                JasperReport jr = JasperCompileManager.compileReport(reportStream);
+                JasperPrint jp = JasperFillManager.fillReport(jr, null, cnn);
+
+                // Mostrar el reporte
+                JasperViewer.viewReport(jp, false);
+
+                } catch (Exception ex) {
+                    JOptionPane.showMessageDialog(this, "Error cargando reporte: " + ex.getMessage());
+                    ex.printStackTrace();
+                }
+    }//GEN-LAST:event_btnImprimirActionPerformed
+
+    public static void main(String args[]) {
+
+        java.awt.EventQueue.invokeLater(new Runnable() {
+            public void run() {
+                new LocalidadA().setVisible(true);
+            }
+        });
+    }
+    
+    public void tabla(){
+        modeloTabla = new DefaultTableModel(new String []{"Id", "Nombre", "Precio"}, 0); //solo lo del modelo
+        tablaLocalidades.setModel(modeloTabla);  
+                            tablaLocalidades.getColumnModel().getColumn(0).setPreferredWidth(1);
+                    tablaLocalidades.getColumnModel().getColumn(1).setPreferredWidth(50);     
+                    tablaLocalidades.getColumnModel().getColumn(2).setPreferredWidth(50);
+    
+        try {
+            modeloTabla.setRowCount(0);
+            List<LocalidadModel> lista = service.getLocalidad();
+            NumberFormat nf = NumberFormat.getCurrencyInstance(new Locale("es", "GT")); // Moneda de Guatemala
+
+            for (LocalidadModel c : lista) {
+            String precioFormateado = "Q" + String.format("%.2f", c.getPrecio());
+            modeloTabla.addRow(new Object[]{c.getId_localidad(), c.getNombre(), precioFormateado});
+        }
+
+        } catch (Exception ex) {
+        JOptionPane.showMessageDialog(this, "Error cargando localidades: " + ex.getMessage());
+    }         
+    }
+    
+    
+ private void Imagen(JLabel lbl, String ruta) {
+
+    java.net.URL imgURL = getClass().getResource(ruta);
+    if (imgURL != null) {
+        this.imagen = new ImageIcon(imgURL);
+        this.icono = new ImageIcon(
+                this.imagen.getImage().getScaledInstance(
+                        lbl.getWidth(),
+                        lbl.getHeight(),
+                        Image.SCALE_SMOOTH // mejor calidad al escalar
+                )
+        );
+        lbl.setIcon(this.icono);
+    } else {
+        System.err.println("No se encontró la imagen: " + ruta);
+    }
+}
+
+private void poneImagenes() {
+    this.setLocationRelativeTo(this); 
+
+    this.Imagen(this.lblUsuario, "/Img/Inicio.png");
+    this.Imagen(this.lblPartido, "/Img/P.png");
+    this.Imagen(this.lblLocalidad, "/Img/L.png");
+    this.Imagen(this.lblBoleto, "/Img/B.png");
+    this.Imagen(this.lblVenta, "/Img/V.png");
+    this.Imagen(this.lblSalir, "/Img/CS.png");
+    this.Imagen(this.LbmF, "/Img/Difu.png");
+    this.Imagen(this.LbmF2, "/Img/Difu3.png");
+
+
+    setIconImage(new ImageIcon(getClass().getResource("/Img/logo.png")).getImage());
+}   
+ 
+
+    
+    public void limpiar(){
+        txtNombre.setText("");
+        txtPrecio.setText("");
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel LbmF;
+    private javax.swing.JLabel LbmF2;
+    private javax.swing.JButton btnActualizar;
+    private javax.swing.JButton btnCrear;
+    private javax.swing.JButton btnImprimir;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JSeparator jSeparator7;
+    private javax.swing.JLabel lblBoleto;
+    private javax.swing.JLabel lblLocalidad;
+    private javax.swing.JLabel lblPartido;
+    private javax.swing.JLabel lblSalir;
+    private javax.swing.JLabel lblUser;
+    private javax.swing.JLabel lblUsuario;
+    private javax.swing.JLabel lblVenta;
+    private javax.swing.JTable tablaLocalidades;
+    private javax.swing.JPanel txtName;
+    private javax.swing.JTextField txtNombre;
+    private javax.swing.JTextField txtPrecio;
+    // End of variables declaration//GEN-END:variables
+}

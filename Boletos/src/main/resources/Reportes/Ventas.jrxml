@@ -1,0 +1,112 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="Ventas" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="28b386e5-be4b-4f7e-8b4f-a8f260335e11">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Postgrest"/>
+	<query language="SQL"><![CDATA[SELECT
+    date_trunc('day', fecha_venta) AS dia,
+    SUM(total_venta) AS total_dia,
+    COUNT(1) AS ventas_dia
+FROM "Ventas"
+GROUP BY date_trunc('day', fecha_venta)
+ORDER BY dia]]></query>
+	<field name="dia" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="dia"/>
+		<property name="com.jaspersoft.studio.field.label" value="dia"/>
+	</field>
+	<field name="total_dia" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_dia"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_dia"/>
+	</field>
+	<field name="ventas_dia" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="ventas_dia"/>
+		<property name="com.jaspersoft.studio.field.label" value="ventas_dia"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="116" splitType="Stretch">
+		<element kind="image" uuid="f23dfd6f-ac3e-404a-a888-34ad42f91032" x="-20" y="-20" width="139" height="125">
+			<expression><![CDATA["1.png"]]></expression>
+		</element>
+		<element kind="image" uuid="53bc9f30-8d5c-43c9-9a5b-cac307e577ab" x="694" y="-20" width="150" height="125">
+			<expression><![CDATA["2.png"]]></expression>
+		</element>
+		<element kind="staticText" uuid="c71f4391-3eb2-4cc0-8e7c-f5e1ab0bedf0" x="150" y="10" width="491" height="51" fontName="Times New Roman" fontSize="37.0" bold="true" underline="false" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Reporte de Ventas]]></text>
+			<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+				<pen lineWidth="1.0" lineStyle="Solid"/>
+				<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+			</box>
+		</element>
+		<element kind="line" uuid="2e063295-514b-4cb2-a40c-5f25667a169f" x="150" y="61" width="491" height="1"/>
+		<element kind="staticText" uuid="a3d5e6cf-c21a-4728-9542-97a76bf72134" x="160" y="71" width="471" height="36" fontName="Arial" fontSize="14.0" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[El presente informe detalla el volumen de ventas alcanzado]]></text>
+		</element>
+	</title>
+	<pageHeader height="9" splitType="Stretch">
+		<element kind="line" uuid="0468a8c1-2c79-48cd-85bd-e0f528b1070f" positionType="FixRelativeToBottom" x="0" y="4" width="802" height="1">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageHeader>
+	<columnHeader height="24" splitType="Stretch">
+		<element kind="staticText" uuid="f8193161-df61-4faa-b115-740183cf0466" x="134" y="0" width="100" height="24" forecolor="#2538E6" fontName="Arial" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Dia]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2cd985a8-976e-4809-ac1a-f3da12a27ab3"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="349ad698-1b48-4c30-bdba-282e4d4d212d" x="342" y="0" width="100" height="24" forecolor="#2538E6" fontName="Arial" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Total Dia]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ad968b45-e63d-43b9-b221-0652e641f554"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="6d48d846-a57e-4b8b-93d5-0496e5f4236d" x="601" y="0" width="100" height="24" forecolor="#2538E6" fontName="Arial" fontSize="12.0" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Ventas Dia]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8043d81a-b7c0-4647-8510-f957fd8dec0f"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="36" splitType="Stretch">
+			<element kind="frame" uuid="85678a40-cfd8-4f63-a6c0-fff2c024d7d9" mode="Opaque" x="-20" y="6" width="841" height="24" forecolor="#ADCAF7" backcolor="#E0EBFF">
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="4d37611a-1d73-43b7-8a09-d8669bd47f56" x="134" y="6" width="100" height="24" fontName="Arial" fontSize="12.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{dia}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2cd985a8-976e-4809-ac1a-f3da12a27ab3"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="52dc5e00-af89-441c-b12a-c4e25d36d1a6" x="342" y="6" width="100" height="24" fontName="Arial" fontSize="12.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{total_dia}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ad968b45-e63d-43b9-b221-0652e641f554"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="textField" uuid="665806ab-0d3f-4aff-9b8f-f50efd664174" x="600" y="5" width="100" height="24" fontName="Arial" fontSize="12.0" hTextAlign="Center" vTextAlign="Middle">
+				<expression><![CDATA[$F{ventas_dia}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8043d81a-b7c0-4647-8510-f957fd8dec0f"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<columnFooter height="9" splitType="Stretch">
+		<element kind="line" uuid="f45195c0-5d9a-466b-a743-09a623200c48" positionType="FixRelativeToBottom" x="0" y="3" width="802" height="1">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnFooter>
+	<pageFooter height="24" splitType="Stretch">
+		<element kind="frame" uuid="39713ed7-0b3e-44a4-9461-6d1caebf6c7b" mode="Opaque" x="-20" y="0" width="843" height="24" forecolor="#FFFFFF" backcolor="#5FB2FA">
+			<property name="com.jaspersoft.studio.unit.width" value="px"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.unit.y" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</pageFooter>
+	<summary splitType="Stretch">
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</summary>
+</jasperReport>
